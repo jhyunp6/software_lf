@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>소포트웨어와 생활 수행 및 과제 가이드</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+        body { font-family: 'Pretendard', sans-serif; background-color: #f8fafc; color: #0f172a; }
+        .chart-container { position: relative; width: 100%; max-width: 800px; margin: 0 auto; height: 320px; }
+        .tab-btn.active { border-bottom: 4px solid #4f46e5; color: #4338ca; font-weight: 700; }
+        .code-block { background-color: #1e293b; color: #f1f5f9; padding: 1rem; border-radius: 0.5rem; font-family: 'Courier New', Courier, monospace; overflow-x: auto; font-size: 0.825rem; line-height: 1.5; }
+        .modal-table th { background-color: #f1f5f9; padding: 10px; text-align: left; border-bottom: 2px solid #e2e8f0; font-size: 0.85rem; }
+        .modal-table td { padding: 10px; border-bottom: 1px solid #f1f5f9; font-size: 0.85rem; }
+        .animate-fade-in { animation: fadeIn 0.4s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <header class="bg-white shadow-md sticky top-0 z-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center space-x-2">
+                    <span class="text-3xl">🚀</span>
+                    <h1 class="text-xl font-black text-slate-800 tracking-tight">소프트웨어와 생활 수행 및 과제 가이드<span class="text-indigo-600"></span></h1>
+                </div>
+                <div class="text-xs font-bold text-slate-400 bg-slate-100 px-2 py-1 rounded">외부 유출 금지!</div>
+            </div>
+            <nav class="flex space-x-4 md:space-x-8 overflow-x-auto no-scrollbar">
+                <button onclick="switchTab('tab-data')" id="btn-tab-data" class="tab-btn active whitespace-nowrap py-4 px-1 border-b-4 border-transparent font-bold text-sm text-slate-500 hover:text-indigo-600 transition-all">📊 데이터 분석</button>
+                <button onclick="switchTab('tab-phys')" id="btn-tab-phys" class="tab-btn whitespace-nowrap py-4 px-1 border-b-4 border-transparent font-bold text-sm text-slate-500 hover:text-indigo-600 transition-all">🚦 피지컬 컴퓨팅</button>
+                <button onclick="switchTab('tab-startup')" id="btn-tab-startup" class="tab-btn whitespace-nowrap py-4 px-1 border-b-4 border-transparent font-bold text-sm text-slate-500 hover:text-indigo-600 transition-all">💡 AI 창업 기획</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full">
+
+        <section id="tab-data" class="space-y-12 animate-fade-in">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-3xl font-extrabold text-indigo-800 mb-4">공공데이터 기반 프로그래밍 분석</h2>
+                <p class="text-slate-600">Pandas와 Seaborn을 활용하여 데이터 간의 상관관계를 도출하고 통계적 유의성을 증명하는 프로젝트입니다.</p>
+                <div class="mt-8 chart-container bg-slate-50 p-4 rounded-xl border border-slate-100">
+                    <canvas id="dataChart"></canvas>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-2xl font-bold text-slate-800 mb-6">분석 보고서 예시 (6종)</h3>
+                <div id="data-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+
+            <div class="bg-indigo-50 p-8 rounded-2xl border-l-8 border-indigo-600 shadow-inner">
+                <h3 class="text-xl font-bold text-indigo-900 mb-6 flex items-center">
+                    <span class="mr-2">📝</span>수행평가 1 보고서 필수 작성 항목
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-slate-700">
+                    <ul class="space-y-3">
+                        <li class="flex items-start"><span class="font-bold mr-2 text-indigo-600">01.</span> 분석 주제: 왜 이 두 변수의 상관관계를 선택했는가?</li>
+                        <li class="flex items-start"><span class="font-bold mr-2 text-indigo-600">02.</span> 수집 출처: 활용한 데이터 파일명 및 사이트 (data.go.kr 등)</li>
+                        <li class="flex items-start"><span class="font-bold mr-2 text-indigo-600">03.</span> 전처리 과정: Pandas(Merge, Dropna, Fillna) 활용 내역</li>
+                        <li class="flex items-start"><span class="font-bold mr-2 text-indigo-600">04.</span> 시각화: Scatter Plot 또는 Heatmap 결과 해석</li>
+                    </ul>
+                    <ul class="space-y-3">
+                        <li class="flex items-start"><span class="font-bold mr-2 text-indigo-600">05.</span> 상관계수: corr() 결과값 제시 및 유의미성 판단</li>
+                        <li class="flex items-start"><span class="font-bold mr-2 text-indigo-600">06.</span> 한계점: 데이터 부족 혹은 외생 변수의 영향 가능성</li>
+                        <li class="flex items-start"><span class="font-bold mr-2 text-indigo-600">07.</span> 결론: 분석 결과를 활용한 문제 해결 및 제언</li>
+                        <li class="flex items-start"><span class="font-bold mr-2 text-indigo-600">08.</span> 참고 코드: 핵심 알고리즘 Python 소스코드 부록</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-phys" class="hidden space-y-12 animate-fade-in">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-3xl font-extrabold text-indigo-800 mb-4">피지컬 컴퓨팅 사례 분석 및 원리</h2>
+                <div class="mt-8 flex justify-center items-center space-x-4 bg-slate-50 p-6 rounded-2xl inline-flex w-full">
+                    <div class="text-center px-4"><div class="text-2xl mb-1">📡</div><div class="text-[10px] font-bold uppercase">Sensor</div></div>
+                    <div class="text-slate-300">→</div>
+                    <div class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-bold shadow-lg">CONTROL LOGIC</div>
+                    <div class="text-slate-300">→</div>
+                    <div class="text-center px-4"><div class="text-2xl mb-1">⚙️</div><div class="text-[10px] font-bold uppercase">Actuator</div></div>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-2xl font-bold text-slate-800 mb-6">컴퓨팅 사례 분석 (6종)</h3>
+                <div id="phys-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+
+            <div class="bg-emerald-50 p-8 rounded-2xl border-l-8 border-emerald-600 shadow-inner">
+                <h3 class="text-xl font-bold text-emerald-900 mb-6 flex items-center">
+                    <span class="mr-2">📋</span>수행평가 2 보고서 필수 작성 항목
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-slate-700">
+                    <ul class="space-y-3">
+                        <li class="flex items-start"><span class="font-bold mr-2 text-emerald-600">01.</span> 사례 명칭: 분석할 지능형 시스템 혹은 자동화 기술 이름</li>
+                        <li class="flex items-start"><span class="font-bold mr-2 text-emerald-600">02.</span> 입력부(S): 사용된 센서의 종류 및 데이터 수집 역할</li>
+                        <li class="flex items-start"><span class="font-bold mr-2 text-emerald-600">03.</span> 처리부(L): AI 모델(Vision, NLP) 혹은 제어 조건문 구조</li>
+                        <li class="flex items-start"><span class="font-bold mr-2 text-emerald-600">04.</span> 출력부(A): 모터, LED, 스피커 등 최종 반응 장치</li>
+                    </ul>
+                    <ul class="space-y-3">
+                        <li class="flex items-start"><span class="font-bold mr-2 text-emerald-600">05.</span> 흐름도(Flowchart): '조건문'을 포함한 동작 알고리즘 분석</li>
+                        <li class="flex items-start"><span class="font-bold mr-2 text-emerald-600">06.</span> 상용화 현황: 실제 적용된 지역 혹은 서비스 사례</li>
+                        <li class="flex items-start"><span class="font-bold mr-2 text-emerald-600">07.</span> 개선 제안: 기존 시스템의 한계점과 나만의 아이디어</li>
+                        <li class="flex items-start"><span class="font-bold mr-2 text-emerald-600">08.</span> 시사점: 해당 기술이 인간의 삶에 기여하는 바</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-startup" class="hidden space-y-12 animate-fade-in">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-3xl font-extrabold text-indigo-800 mb-4">AI 기반 소셜 벤처 창업 기획</h2>
+                <p class="text-slate-600">실제 사회 문제를 AI 기술로 해결하기 위한 페르소나 정의 및 비즈니스 모델(BM) 수립 프로젝트입니다.</p>
+            </div>
+
+            <div>
+                <h3 class="text-2xl font-bold text-slate-800 mb-6">창업 계획서 예제 (6종)</h3>
+                <div id="startup-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+
+            <div class="bg-amber-50 p-8 rounded-2xl border-l-8 border-amber-600 shadow-inner">
+                <h3 class="text-xl font-bold text-amber-900 mb-6 flex items-center">
+                    <span class="mr-2">💡</span>수행평가 3 보고서 필수 작성 항목
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-slate-700">
+                    <ul class="space-y-3">
+                        <li class="flex items-start"><span class="font-bold mr-2 text-amber-600">01.</span> 서비스명: 창의적이고 기억하기 쉬운 AI 브랜드 이름</li>
+                        <li class="flex items-start"><span class="font-bold mr-2 text-amber-600">02.</span> 페르소나: 타겟 사용자의 연령, 환경, 구체적 고충(Pain Point)</li>
+                        <li class="flex items-start"><span class="font-bold mr-2 text-amber-600">03.</span> 적용 기술: Computer Vision, NLP, Recommendation 중 매칭</li>
+                        <li class="flex items-start"><span class="font-bold mr-2 text-amber-600">04.</span> 수익 모델: 광고, 구독, 포인트 전환 등 비즈니스 구조</li>
+                    </ul>
+                    <ul class="space-y-3">
+                        <li class="flex items-start"><span class="font-bold mr-2 text-amber-600">05.</span> UX 디자인: 사용자가 앱/서비스를 이용하는 주요 시나리오</li>
+                        <li class="flex items-start"><span class="font-bold mr-2 text-amber-600">06.</span> 기대 효과: 환경적/사회적 가치 및 예상 파급력</li>
+                        <li class="flex items-start"><span class="font-bold mr-2 text-amber-600">07.</span> 홍보 전략: 초기 사용자를 확보하기 위한 마케팅 아이디어</li>
+                        <li class="flex items-start"><span class="font-bold mr-2 text-amber-600">08.</span> 로드맵: MVP 개발 후 미래 확장 계획</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="modal" class="fixed inset-0 bg-slate-900/80 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-4xl max-h-[90vh] rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+            <div class="p-6 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+                <div class="flex items-center space-x-3">
+                    <span id="modalIcon" class="text-3xl"></span>
+                    <h3 id="modalTitle" class="text-xl font-bold text-slate-800">제목</h3>
+                </div>
+                <button onclick="closeModal()" class="w-10 h-10 rounded-full hover:bg-slate-200 flex items-center justify-center text-2xl text-slate-500">&times;</button>
+            </div>
+            <div id="modalBody" class="p-8 overflow-y-auto space-y-6 text-slate-700 leading-relaxed"></div>
+            <div class="p-4 border-t border-slate-100 bg-slate-50 text-right">
+                <button onclick="closeModal()" class="px-6 py-2 bg-indigo-600 text-white rounded-lg font-bold hover:bg-indigo-700 transition">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const reportData = {
+            data: [
+                { 
+                    id: 'd1', icon: '🍦', title: '기온과 빙과류 판매량 상관분석', 
+                    summary: '기온 변화에 따른 판매량 추이를 Pandas corr() 함수로 정량 분석한 모델.', 
+                    content: `
+                    <div class="space-y-4">
+                        <div class="bg-indigo-50 p-4 rounded-lg border-l-4 border-indigo-500">
+                            <strong>분석 가설:</strong> 일평균 기온이 1도 상승할 때마다 편의점 빙과류 매출은 유의미하게 증가할 것이다.
+                        </div>
+                        <h4 class="font-bold text-lg text-indigo-900">1. 데이터 가공 과정</h4>
+                        <p class="text-sm">공공데이터포털의 기상청 관측 데이터와 소매점 매출 데이터를 'date' 열을 기준으로 <code>merge</code> 했습니다.</p>
+                        <div class="code-block">correlation = df['avg_temp'].corr(df['sales_icecream'])</div>
+                        <h4 class="font-bold text-lg text-indigo-900">2. 분석 결과</h4>
+                        <table class="w-full modal-table">
+                            <tr><th>구분</th><th>값/특징</th></tr>
+                            <tr><td>Pearson 상관계수</td><td>0.87 (매우 강한 양의 상관)</td></tr>
+                            <tr><td>임계점 분석</td><td>기온 27도 이상부터 매출 상승 기울기가 급격해짐</td></tr>
+                        </table>
+                    </div>` 
+                },
+                { id: 'd2', icon: '😷', title: '미세먼지와 호흡기 질환 상관관계', summary: '대기 농도와 병원 방문자 데이터를 결합하여 시차 분석(Lag Analysis)을 시도함.', content: `<p class="text-sm">미세먼지 농도 결측치를 <code>interpolate()</code> 함수로 보간하고, 농도가 높았던 날로부터 2일 뒤 환자수가 가장 늘어나는 시차 상관관계를 확인했습니다.</p>` },
+                { id: 'd3', icon: '🚨', title: 'CCTV 밀집도와 범죄 발생율 분석', summary: '인구 대비 CCTV 대수를 정규화하여 범죄율과의 음의 상관관계를 탐구한 사례.', content: `<p class="text-sm">단순 대수가 아닌 '인구 1,000명당 CCTV 수'라는 변수를 생성하여 지역별 격차를 줄였으며, 절도 범죄와 -0.6의 유의미한 상관관계를 발견했습니다.</p>` },
+                { id: 'd4', icon: '⚡', title: '평균 기온과 주택용 전력 소비량', summary: '냉난방 수요와 에너지 소비 사이의 U자형 비선형 상관관계 분석.', content: `<p class="text-sm">기온이 18~22도에서 멀어질수록 소비량이 늘어나는 비선형 관계를 2차 함수 회귀 모델로 설명했습니다.</p>` },
+                { id: 'd5', icon: '🚌', title: '인구 밀도와 대중교통 이용률', summary: '도시 집중도와 버스/지하철 태그 빈도 사이의 극도로 높은 상관성 증명.', content: `<p class="text-sm">유동 인구 밀도가 높은 상업지구일수록 대중교통 이용률이 0.92의 상관계수를 보였으나, 주거 단지는 시간대에 따라 편차가 큼을 확인했습니다.</p>` },
+                { id: 'd6', icon: '📖', title: '학교 위치와 공공 도서관 이용객', summary: '교육 시설 분포가 공공 서비스 활용에 미치는 영향을 GeoPandas로 분석.', content: `<p class="text-sm">도서관 반경 1km 내 학교 수와 학생 이용자 방문객 수 사이의 상관관계를 분석하여 지리적 접근성의 중요도를 도출했습니다.</p>` }
+            ],
+            phys: [
+                { 
+                    id: 'p1', icon: '🚦', title: 'AI 기반 스마트 횡단보도', 
+                    summary: 'Vision AI가 보행자를 인식하고 음성 안내를 출력하는 지능형 시스템.', 
+                    content: `
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-lg text-emerald-900">1. 시스템 구성 (I/O)</h4>
+                        <table class="w-full modal-table">
+                            <tr><th>입력부(Sensors)</th><th>판단부(AI/Logic)</th><th>출력부(Actuators)</th></tr>
+                            <tr><td>카메라 (Vision)</td><td>YOLO 모델 (객체 탐지)</td><td>LED 바닥등 (적/녹)</td></tr>
+                            <tr><td>동작 센서</td><td>위험 구역 침범 판단</td><td>음성 경고 스피커</td></tr>
+                        </table>
+                        <h4 class="font-bold text-lg text-emerald-900">2. 핵심 로직</h4>
+                        <p class="text-sm">빨간불 상황에서 '사람' 객체가 경계선을 넘을 경우(IF) 즉시 스피커를 가동하고 LED를 점멸(THEN)함.</p>
+                    </div>` 
+                },
+                { id: 'p2', icon: '🚛', title: '우회전 사각지대 사고 예방 알리미', summary: '레이더와 카메라 퓨전으로 대형 차량 주변 위험을 감지하는 기술.', content: `<p class="text-sm">운전자가 못 보는 사각지대에 보행자가 들어오면 LiDAR 센서가 거리를 측정하고, 조수석 A필러의 LED 스트립을 켜서 알림을 줍니다.</p>` },
+                { id: 'p3', icon: '🏫', title: '어린이 보호구역 보행 예측 시스템', summary: '어린이의 돌발 행동을 미리 감지하여 운전자에게 시각 정보를 제공.', content: `<p class="text-sm">움직임 벡터를 분석하여 어린이가 도로로 뛰어들 가능성이 70% 이상이면 바닥에 '어린이 주의' 로고젝터를 투사합니다.</p>` },
+                { id: 'p4', icon: '🌿', title: '일반형 스마트 온실 제어기', summary: 'AI 없이 조도/습도 센서 임계값으로 동작하는 자동화 장치.', content: `<p class="text-sm">토양 습도가 30% 미만이면 워터 펌프를 켜고, 조도가 낮으면 LED 식물등을 켜는 단순 조건문 중심의 피지컬 장치입니다.</p>` },
+                { id: 'p5', icon: '🏗️', title: '스마트 공장 물류 선별기', summary: '무게 센서와 서보 모터를 결합하여 불량품을 가려내는 장치.', content: `<p class="text-sm">로드셀 센서로 제품 무게를 측정하여 오차 범위를 벗어나면 서보 모터 암(Arm)이 제품을 불량 라인으로 쳐내는 원리입니다.</p>` },
+                { id: 'p6', icon: '💡', title: '에너지 절감형 스마트 가로등', summary: 'PIR 센서에 따라 밝기를 가변 조절하는 하드웨어 설계.', content: `<p class="text-sm">사람이 없을 땐 20% 밝기로 디밍(Dimming) 하다가, 움직임 감지 시 즉시 100%로 높여 에너지를 40% 절감합니다.</p>` }
+            ],
+            startup: [
+                { 
+                    id: 's1', icon: '📸', title: 'Trash-Dex: 찍어서 배우는 분리수거', 
+                    summary: '쓰레기를 비추면 분리배출 가이드를 보여주는 AI 이미지 분류 앱.', 
+                    content: `
+                    <div class="space-y-4">
+                        <div class="bg-amber-50 p-4 rounded-lg">
+                            <strong>페르소나:</strong> 자취를 시작하여 분리수거 규정이 매번 헷갈리는 대학생.
+                        </div>
+                        <h4 class="font-bold text-lg text-amber-900">1. 기술 및 가치</h4>
+                        <p class="text-sm">이미지 분류(Classification) AI를 사용하여 재질을 판별하고, 각 지자체별 상이한 분리수거 규정을 데이터베이스화하여 실시간 매칭합니다.</p>
+                        <h4 class="font-bold text-lg text-amber-900">2. 비즈니스 모델</h4>
+                        <p class="text-sm">배출 인증 시 포인트 지급 (지자체 탄소중립 포인트 연동) 및 친환경 굿즈 쇼핑몰 연계 수수료.</p>
+                    </div>` 
+                },
+                { id: 's2', icon: '🎙️', title: '말하는 실버 스마트 수거함', summary: '노년층을 위해 음성으로 배출 위치를 안내하는 지능형 하드웨어.', content: `<p class="text-sm">STT 기술로 "이거 어디에 넣어요?"를 인식하고, TTS 음성으로 위치를 안내하여 고령층의 정보 접근성을 높인 소셜 벤처 기획입니다.</p>` },
+                { id: 's3', icon: '♻️', title: 'Eco-Reward: 자동 선별 보상기', summary: '재활용품을 넣으면 현금화 포인트를 주는 자판기형 스타트업.', content: `<p class="text-sm">투입된 자원의 투명도를 AI가 판별하여 고순도 페트병만 선별하고, 사용자에게 즉시 현금을 송금하는 리사이클링 비즈니스입니다.</p>` },
+                { id: 's4', icon: '🛒', title: '제로웨이스트 마켓 가이드', summary: '상품 바코드로 패키징의 재활용 성적을 분석해주는 앱.', content: `<p class="text-sm">OCR로 상품명을 인식하고 해당 브랜드의 포장재 재질 등급을 조회하여 소비자에게 친환경 제품 구매를 유도합니다.</p>` },
+                { id: 's5', icon: '🧵', title: '업사이클링 매칭 플랫폼 Re-Born', summary: '폐자재와 업사이클링 작가를 AI로 연결하는 서비스.', content: `<p class="text-sm">산업 폐기물의 이미지를 올리면 활용 가능한 작가들에게 실시간으로 매칭 제안을 보내 자원 순환을 돕는 중개 모델입니다.</p>` },
+                { id: 's6', icon: '🏫', title: '교내 자원순환 관리 대시보드', summary: '학교 내 쓰레기 배출 데이터를 교육용으로 시각화하는 SaaS.', content: `<p class="text-sm">학급별 분리배출 통계를 대시보드로 시각화하여 학생들의 실질적인 행동 변화를 유도하는 교육용 솔루션입니다.</p>` }
+            ]
+        };
+
+        function switchTab(tabId) {
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('btn-' + tabId).classList.add('active');
+            if(tabId === 'tab-data') initDataChart();
+        }
+
+        function renderCards() {
+            const grids = { data: 'data-grid', phys: 'phys-grid', startup: 'startup-grid' };
+            for (const [key, gridId] of Object.entries(grids)) {
+                const container = document.getElementById(gridId);
+                container.innerHTML = reportData[key].map(item => `
+                    <div onclick="openModal('${key}', '${item.id}')" class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm hover:shadow-lg transition-all cursor-pointer group">
+                        <div class="text-4xl mb-4 group-hover:scale-110 transition-transform">${item.icon}</div>
+                        <h4 class="font-bold text-slate-800 mb-2 leading-tight">${item.title}</h4>
+                        <p class="text-xs text-slate-500 line-clamp-2">${item.summary}</p>
+                        <div class="mt-4 pt-3 border-t border-slate-50 text-indigo-600 text-xs font-bold flex justify-between items-center">
+                            <span>상세 보기</span><span>→</span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function openModal(category, id) {
+            const item = reportData[category].find(i => i.id === id);
+            document.getElementById('modalIcon').innerText = item.icon;
+            document.getElementById('modalTitle').innerText = item.title;
+            document.getElementById('modalBody').innerHTML = item.content;
+            document.getElementById('modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        let chartInstance = null;
+        function initDataChart() {
+            const ctx = document.getElementById('dataChart').getContext('2d');
+            if (chartInstance) chartInstance.destroy();
+            chartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+                    datasets: [{
+                        label: '평균 기온 (°C)', data: [2, 5, 12, 18, 22, 28, 32], borderColor: '#ef4444', backgroundColor: 'rgba(239, 68, 68, 0.1)', fill: true, tension: 0.4
+                    }, {
+                        label: '빙과류 판매 지수', data: [15, 20, 25, 40, 75, 130, 190], borderColor: '#4f46e5', backgroundColor: 'rgba(79, 70, 229, 0.1)', fill: true, tension: 0.4
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+            });
+        }
+
+        window.onload = () => {
+            renderCards();
+            initDataChart();
+        };
+    </script>
+</body>
+</html>
